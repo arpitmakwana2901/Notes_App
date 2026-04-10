@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticky Notes | Google Keep Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📝</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-sticky-note"></i>
+                <h1>Sticky Notes</h1>
+                <span class="tagline">A Google Keep Clone</span>
+            </div>
+            
+            <div class="header-controls">
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search notes...">
+                    <button class="clear-search" id="clearSearchBtn" title="Clear search">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <!-- Theme Toggle -->
+                <div class="theme-toggle">
+                    <input type="checkbox" id="themeToggle" class="toggle-checkbox">
+                    <label for="themeToggle" class="toggle-label">
+                        <i class="fas fa-sun"></i>
+                        <i class="fas fa-moon"></i>
+                        <span class="toggle-ball"></span>
+                    </label>
+                </div>
+                
+                <!-- Stats -->
+                <div class="stats">
+                    <span id="notesCount">0 notes</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Create Note Section -->
+            <section class="create-note">
+                <div class="create-note-card">
+                    <input type="text" id="noteTitle" placeholder="Title" maxlength="50">
+                    <textarea id="noteContent" placeholder="Take a note..." rows="3"></textarea>
+                    <div class="create-note-footer">
+                        <div class="color-picker">
+                            <span>Color:</span>
+                            <div class="color-options">
+                                <div class="color-option" data-color="#ffeb3b" style="background-color: #ffeb3b;"></div>
+                                <div class="color-option" data-color="#a7ffeb" style="background-color: #a7ffeb;"></div>
+                                <div class="color-option" data-color="#b388ff" style="background-color: #b388ff;"></div>
+                                <div class="color-option" data-color="#80d8ff" style="background-color: #80d8ff;"></div>
+                                <div class="color-option" data-color="#ff9e80" style="background-color: #ff9e80;"></div>
+                                <div class="color-option" data-color="#ccff90" style="background-color: #ccff90;"></div>
+                            </div>
+                        </div>
+                        <button id="addNoteBtn" class="btn-add">
+                            <i class="fas fa-plus"></i> Add Note
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notes Grid -->
+            <section class="notes-section">
+                <div class="notes-header">
+                    <h2>Your Notes</h2>
+                    <div class="sort-options">
+                        <select id="sortSelect">
+                            <option value="date-desc">Sort by: Newest First</option>
+                            <option value="date-asc">Sort by: Oldest First</option>
+                            <option value="title-asc">Sort by: Title A-Z</option>
+                            <option value="title-desc">Sort by: Title Z-A</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="notes-grid" id="notesGrid">
+                    <!-- Notes will be dynamically inserted here -->
+                    <div class="empty-state" id="emptyState">
+                        <i class="fas fa-sticky-note"></i>
+                        <h3>No notes yet</h3>
+                        <p>Create your first sticky note by typing above!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Sticky Notes App &copy; <span id="currentYear"></span> | Made with <i class="fas fa-heart"></i> by a Professional Frontend Developer</p>
+            <p class="footer-info">Notes are automatically saved to your browser's localStorage</p>
+        </footer>
+    </div>
+
+    <!-- Edit Note Modal -->
+    <div class="modal-overlay" id="editModalOverlay">
+        <div class="modal" id="editModal">
+            <div class="modal-header">
+                <h3>Edit Note</h3>
+                <button class="modal-close" id="closeEditModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="editNoteTitle" placeholder="Title" maxlength="50">
+                <textarea id="editNoteContent" placeholder="Content" rows="5"></textarea>
+                <div class="color-picker">
+                    <span>Color:</span>
+                    <div class="color-options">
+                        <div class="color-option" data-color="#ffeb3b" style="background-color: #ffeb3b;"></div>
+                        <div class="color-option" data-color="#a7ffeb" style="background-color: #a7ffeb;"></div>
+                        <div class="color-option" data-color="#b388ff" style="background-color: #b388ff;"></div>
+                        <div class="color-option" data-color="#80d8ff" style="background-color: #80d8ff;"></div>
+                        <div class="color-option" data-color="#ff9e80" style="background-color: #ff9e80;"></div>
+                        <div class="color-option" data-color="#ccff90" style="background-color: #ccff90;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelEditBtn">Cancel</button>
+                <button class="btn-primary" id="saveEditBtn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModalOverlay">
+        <div class="modal delete-modal">
+            <div class="modal-header">
+                <h3>Delete Note</h3>
+                <button class="modal-close" id="closeDeleteModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this note? This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelDeleteBtn">Cancel</button>
+                <button class="btn-danger" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
